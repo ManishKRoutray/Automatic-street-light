@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Glowing Box Time-Based</title>
+  <style>
+    body {
+      background-color: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      width: 300px;
+      height: 150px;
+      border-radius: 12px;
+      background-color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      transition: box-shadow 0.5s ease, background-color 0.5s ease;
+      text-align: center;
+    }
+
+    .glow {
+      box-shadow: 0 0 20px 5px #00ffcc;
+      background-color: #044;
+    }
+  </style>
+</head>
+<body>
+
+<div id="glowBox" class="box">Checking time...</div>
+
+<script>
+  function updateGlowStatus() {
+    const box = document.getElementById("glowBox");
+    const now = new Date();
+    const hour = now.getHours();
+
+    if (hour >= 17 || hour < 6) {
+      box.classList.add("glow");
+      box.innerText = "Glowing (5 PM - 6 AM)";
+    } else {
+      box.classList.remove("glow");
+      box.innerText = "Not Glowing (6 AM - 5 PM)";
+    }
+  }
+
+  // Check once on page load
+  updateGlowStatus();
+
+  // Then every minute
+  setInterval(updateGlowStatus, 60000);
+</script>
+
+</body>
+</html>
